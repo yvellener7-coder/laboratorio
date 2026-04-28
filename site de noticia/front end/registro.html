@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsFlow - Registo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div style="max-width: 400px; margin: 80px auto; padding: 2rem;">
+    <h1 style="text-align:center; color:var(--primary);">NewsFlow</h1>
+    <h2 style="text-align:center;">Criar conta</h2>
+
+    <form id="registerForm">
+      <input type="text" id="full_name" placeholder="Nome completo" required style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <input type="email" id="email" placeholder="Email" required style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <input type="password" id="password" placeholder="Palavra-passe" required style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Registar</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+      Já tem conta? <a href="index.html">Entrar</a>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const full_name = document.getElementById('full_name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('http://127.0.0.1:5000/api/auth/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({full_name, email, password})
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        alert("Conta criada com sucesso! Faça login.");
+        window.location.href = 'index.html';
+      } else {
+        alert(data.message || 'Erro no registo');
+      }
+    });
+  </script>
+</body>
+</html>

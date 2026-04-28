@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsFlow - Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">NewsFlow</div>
+      <div>
+        <button onclick="toggleDarkMode()" class="btn">🌙</button>
+        <a href="favorites.html" class="btn">Favoritos</a>
+        <a href="settings.html" class="btn">Preferências</a>
+        <button onclick="logout()" class="btn">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="padding:1rem 5%; text-align:center;">
+    <h2>Notícias em Destaque</h2>
+    <div id="newsContainer" class="news-grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    checkAuth();
+
+    async function loadNews() {
+      const data = await apiFetch('/news/top');
+      const container = document.getElementById('newsContainer');
+      container.innerHTML = '';
+
+      data.articles.forEach(article => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${article.urlToImage || 'https://via.placeholder.com/600x400?text=Sem+Imagem'}" alt="news">
+          <div class="card-body">
+            <h3 class="card-title">${article.title}</h3>
+            <p class="card-text">${article.description || ''}</p>
+            <div class="card-footer">
+              <span>${article.source.name}</span>
+              <button onclick="saveFavorite('${article.title.replace(/'/g, "\\'")}', '${article.url}')" class="btn btn-primary" style="padding:5px 10px; font-size:0.8rem;">⭐</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    loadNews();
+  </script>
+</body>
+</html>
